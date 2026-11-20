@@ -191,7 +191,14 @@ zdb::IntersectStruct *GetNearestIntersectCamPoint(zdb::DiIntersect *diSet, CPnt3
         intersect.Sub(p0, &intersect);
         float len = intersect.Normalize();
 
+#if Z_PORT
+        /* the port: the piece's kind is the flag word's m_cameratype (MW's +0xA, tag_DI_HEAD at the CDI's
+         * start); on the host the CDI's vtable pointer comes first and the cast read the region word's third
+         * byte (lane pworld) */
+        if (is->m_poly->m_flags.m_cameratype == 1 && len <= 2.75f)
+#else
         if (((zdb::CDIKind *)is->m_poly)->Kind() == 1 && len <= 2.75f)
+#endif
             continue;
         CPnt3D newDelta = is->m_pos - diSet->m_Tail;
         float d = Dot(newDelta, newDelta);
@@ -987,6 +994,9 @@ void FirstToThirdPersonTransition(CAppCamera *cam)
 {
     float dummy;
     CPnt3D CamOffset;
+#if Z_PORT
+    CamOffset.z = 0.0f;   /* the port: as APTeatherCam's (GetThirdPersonCamPos's ClipChord reads it) */
+#endif
     CPnt3D cam_new_pos = cam->GetThirdPersonCamPos(&CamOffset, &dummy);
     CPnt3D cam_aim_point(0.0f, 0.0f, 0.0f);
     CPnt3D lz(0.0f, 0.0f, -1000.0f);
@@ -1979,6 +1989,12 @@ void CAppCamera::APTeatherCam(CMatrix &cTw, float dT)
 {
     CPnt3D CamOffset;
     float tetherLen;
+#if Z_PORT
+    /* the port: GetThirdPersonCamPos's ClipChord copies the offset into its chord before writing its z
+     * (`chord[0] = *CamOffset`), the uninitialised local's -- the host's stack held 1.875 there on every
+     * record (lane pworld's camera_record); cleared */
+    CamOffset.z = 0.0f;
+#endif
     CPnt3D cam_new_pos = GetThirdPersonCamPos(&CamOffset, &tetherLen);
     CPnt3D cam_aim_point;
 
