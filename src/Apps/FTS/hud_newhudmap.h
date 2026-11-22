@@ -52,6 +52,10 @@ class CZObjectiveList : public C2D {
 public:
     CZObjectiveList();
     virtual void Draw(zdb::CCamera *cam);
+#if Z_PORT   /* the class's own Tick (its vtable's slot 12): the map's HudTick calls it through the table (jalr); without it
+               declared clang devirtualises the member's call to C2D's empty inline one */
+    virtual void Tick(float dT);
+#endif
     void Init();
     bool IsPlayingAnimation();
     void SelectObjective();

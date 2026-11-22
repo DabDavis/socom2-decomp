@@ -290,6 +290,10 @@ public:
 class PoseBitmap : public C2DBitmap {
 public:
     PoseBitmap();
+#if Z_PORT   /* the class's own Tick (its vtable's slot 12): CHUD::Tick calls it through the table (jalr); without it
+               declared clang devirtualises the member's call to C2D's empty inline one */
+    virtual void Tick(float dT);
+#endif
     void Init(zdb::CWorld *world);
     void Clear();
     void ReInit();
@@ -325,6 +329,10 @@ public:
 class CTeamNames : public C2D {
 public:
     CTeamNames();
+#if Z_PORT   /* the class's own Tick (its vtable's slot 12): CHUD::Tick calls it through the table (jalr); without it
+               declared clang devirtualises the member's call to C2D's empty inline one */
+    virtual void Tick(float dT);
+#endif
     void Init();
     void Clear();
     void SetOpacity(float fOpacity);
@@ -344,6 +352,10 @@ class CSpectatorInfo : public C2D {
 public:
     CSpectatorInfo();
     virtual ~CSpectatorInfo();
+#if Z_PORT   /* the class's own Tick (its vtable's slot 12): CHUD::Tick calls it through the table (jalr); without it
+               declared clang devirtualises the member's call to C2D's empty inline one */
+    virtual void Tick(float dT);
+#endif
     /* every string emptied, and cleared and wiped (hud_spectatorinfo.cpp: 0x242B20, 0x242AB0) */
     void Empty();
     void Wipe();
@@ -421,6 +433,10 @@ public:
     /* a message queued (OVL1 0x2B6530, SOCOM 1's word-wrapper grown: the game states' round 51) */
     void Add_Message(const char *text, MSGTYPE type, bool centered, int time, float scale);
     void Init(C2DFont *font, CRdrFile *file);
+#if Z_PORT   /* the class's own Tick (its vtable's slot 12): CHUD::Tick calls it through the table (jalr); without it
+               declared clang devirtualises the member's call to C2D's empty inline one */
+    virtual void Tick(float dT);
+#endif
 
     C2DFont *m_font;   // 0x18
     unsigned char _1c[0x4e0 - 0x1c];
@@ -431,6 +447,10 @@ public:
 class CMsgEditor : public C2D {
 public:
     void Init(C2DFont *font);
+#if Z_PORT   /* the class's own Tick (its vtable's slot 12): CHUD::Tick calls it through the table (jalr); without it
+               declared clang devirtualises the member's call to C2D's empty inline one */
+    virtual void Tick(float dT);
+#endif
     void SetMaxLength(int n);
     void UnInit();
     void Clear();
