@@ -398,7 +398,7 @@ void CLensFlareEntry::Tick(float dT)
         if (m_visible)
             SetFlag1(true);
         if (m_flag1 && (m_angleOpacity || m_flag3 || m_flag4)) {
-            CMatrix *camera_mtx = (CMatrix *)appCamera->m_camera;
+            CMatrix *camera_mtx = (CMatrix *)((char *)appCamera->m_camera + Z_OFS(0, 0x10));   /* host: CNode's matrix at 0x10 */
             CPnt3D camera_pos;
             CPnt3D camera_dir, light_dir;
 

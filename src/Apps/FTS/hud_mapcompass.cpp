@@ -42,9 +42,12 @@ public:
 
 /* a node as the compass reads it: its matrix's forward and position rows (zdb::CNode's) */
 struct CCompassNode {
-    unsigned char _0[0x20];
+    /* (Z_PORT: the host's CNode puts its vtable pointer and base first, the matrix at 0x10 -- read at
+     * 0x20 the port took the up row, (0, 1, 0) for a standing SEAL, zeroed to a null look: the strip's
+     * corners all turned onto its centre) */
+    unsigned char _0[Z_OFS(0x20, 0x30)];
     CPnt3D m_fwd;   // 0x20
-    unsigned char _2c[0x30 - 0x2c];
+    unsigned char _2c[Z_OFS(0x30, 0x40) - Z_OFS(0x2c, 0x3c)];
     CPnt3D m_pos;   // 0x30
 };
 
