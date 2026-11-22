@@ -120,6 +120,11 @@ namespace {
 /* the peek eased toward its goal (SOCOM 1's file static) */
 float peekCur;
 }
+#if Z_PORT
+/* the port's trace reads the file static through this (an `extern float peekCur` elsewhere names
+ * another symbol: the host's anonymous namespace keeps this one internal) */
+extern "C" float *port_peekCur() { return &peekCur; }
+#endif
 
 void FirstToThirdPersonTransition(CAppCamera *cam);
 void ThirdToFirstPersonTransition(CAppCamera *cam);
@@ -570,6 +575,12 @@ CAppCamera::CAppCamera(zdb::CCamera *cam)
       m_44(1), m_45(0), m_46(1), m_short_tether_timer(-1.0f), m_padid(0), m_camera(cam),
       m_camera_effects(0), m_bc(0), m_entity(0), m_ctrl(0), m_z_nominal(500.0f)
 {
+#if Z_PORT
+    /* the ease's timer: written only where the ease starts (the online death camera's m_45 = 1) or
+     * while it runs, so offline it holds what the allocator left -- never read there (APFirstPersonCam
+     * eases only with m_45), but the port's trace prints it (~-2^108 on the host): cleared */
+    m_easeT = 0.0f;
+#endif
     m_f8 = 0.0f;
     m_fc = 0.0f;
     m_100 = 0.0f;
