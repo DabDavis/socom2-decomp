@@ -4636,7 +4636,13 @@ struct CKitFireParams {
     unsigned int m_flags;   // 0x6c
 };
 
+/* Z_PORT: a bool, as CZSealBody::IsCurrentBlend returns it (on the host in AL alone: as int the test read
+ * EAX's stale upper bytes; lane pplayer6) */
+#if Z_PORT
+extern "C" bool IsCurrentBlend__10CZSealBodyCF8AnimType(CZSealBody *seal, short type);
+#else
 extern "C" int IsCurrentBlend__10CZSealBodyCF8AnimType(CZSealBody *seal, short type);
+#endif
 extern "C" void *GetDynamics__10CZSealBodyFv(CZSealBody *seal);
 extern short TossGrenadePeekLeft__9AnimTypes;
 extern bool data_00650988;

@@ -7,7 +7,15 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define SC_MEMBER(base, type, offset) (*(type)((base) + (offset)))
 #define M2C_ERROR(x) 0
 #define NULL 0
+/* Z_PORT: IsCurrentBlend returns a bool -- on the host in AL alone, EAX's upper bytes whatever the callee left
+ * there (BaseAnim's type); declared s32 the draft tested all of EAX and answered true for a blend not current
+ * (lane pplayer6: the prone strafe's m_next_velw zeroed by func_00587F10 in ComputeNextPosition). The EE's
+ * callee returns the whole register, so the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool IsCurrentBlend__10CZSealBodyCF8AnimType(char * arg0, s32 arg1);
+#else
 s32 IsCurrentBlend__10CZSealBodyCF8AnimType(char * arg0, s32 arg1);
+#endif
 extern s16 data_003DECE0;
 extern s16 data_003DEF90;
 extern s16 data_003DEF98;
