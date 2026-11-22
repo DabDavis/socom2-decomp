@@ -264,7 +264,7 @@ CSavedFireModeInfo::CSavedFireModeInfo()
 void sealSaveFireModes()
 {
     int i;
-    CZKit *kit = (CZKit *)((char *)ftsGetPlayer__Fv() + 0x5e0);
+    CZKit *kit = (CZKit *)((char *)ftsGetPlayer__Fv() + Z_SEALBODY_OFS(0x5e0));
 
     g_iNumSavedFireModes = kit->m_num_items;
     for (i = 0; i < g_iNumSavedFireModes; i++) {
@@ -910,9 +910,9 @@ public:
  * offset its aim adds to its position (new places in SOCOM II: SOCOM 1's at 0x10B8, 0x1110; the names
  * ours) */
 struct CKitPlayerView {
-    unsigned char _0[0x1458];
+    unsigned char _0[Z_SEALBODY_OFS(0x1458)];
     CPnt3D m_1458;   // 0x1458
-    unsigned char _1464[0x14b0 - 0x1464];
+    unsigned char _1464[Z_SEALBODY_OFS(0x14b0) - Z_SEALBODY_OFS(0x1464)];
     CPnt3D m_14b0;   // 0x14b0
 };
 
@@ -2132,7 +2132,7 @@ void CZKit::ChangeItemModel(int item, int kind, int x, bool now)
 /* whether a mission's world is at night (the world's byte at 0x5DC: the HUD's view; the name ours) and the scope settings
  * for a primary and a sidearm: whether each is forced, and to what (OVL1 data; the names unknown) */
 struct CKitWorldView {
-    unsigned char _0[0x5dc];
+    unsigned char _0[Z_OFS(0x5dc, 0x5e8)];   /* (Z_PORT: CWorld's m_night_mission at 0x5e8 on the host: tools/vtblcheck.py) */
     unsigned char m_night_mission;   // 0x5dc
 };
 
@@ -2465,7 +2465,7 @@ struct CKitAnimView {
     unsigned char m_state;   // 0x3
 };
 struct CKitAimView {
-    unsigned char _0[0x1458];
+    unsigned char _0[Z_SEALBODY_OFS(0x1458)];
     CPnt3D m_aim_point;   // 0x1458
 };
 extern CKitAiMapsView AiMaps;

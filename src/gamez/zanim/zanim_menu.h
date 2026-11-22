@@ -618,6 +618,11 @@ class CWrappedText : public C2DString {
 public:
     CWrappedText();
     virtual ~CWrappedText();
+#if Z_PORT   /* the class's own SetString (zui_2d.cpp's, its lines laid out): CPopUpDialog's inline constructor
+               calls m_text.SetString, which clang bound to C2DString's without it declared (tools/vtblcheck.py
+               DEVIRT in the port) */
+    virtual void SetString(const char *s, bool translate);
+#endif
 
 #if Z_PORT
     /* the host's size: zui_2d.cpp's class is 0x230 bytes under the host's ABI (tools/odrcheck.py

@@ -1944,7 +1944,7 @@ struct CUnitHit {
     void *m_node;   // 0x1c
 };
 struct CUnitAimView {
-    unsigned char _0[0x3c0];
+    unsigned char _0[Z_SEALBODY_OFS(0x3c0)];
     CUnitHit m_last_reticule;   // 0x3c0
     CUnitHit m_last_reticule_action;   // 0x3e0
 };

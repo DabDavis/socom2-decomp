@@ -1322,7 +1322,7 @@ bool zAnimDestructorTick(_zanim_cmd_hdr *hdr, float *dT)
 /* the node's light level, a signed byte at 0xA0: SOCOM II's, past SOCOM 1's layout */
 static inline signed char &NodeLight(zdb::CNode *node)
 {
-    return ((signed char *)node)[0xA0];
+    return ((signed char *)node)[Z_OFS(0xA0, 0xAC)];   /* (Z_PORT: CNode's m_socom2_a0 at 0xac on the host) */
 }
 
 /* a value curve: (time, value) keys */

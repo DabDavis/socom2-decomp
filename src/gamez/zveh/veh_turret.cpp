@@ -1262,7 +1262,7 @@ static inline bool HoldsTarget(CTurret *t, CTarget *x)
  * inline returning `lost` (through 0x3A7FA0's `!` MW materialises it, sltu/xori) */
 extern "C" void func_003A82C0(CTurret *t)
 {
-    CAiViewer v(t, (char *)t + 0x204);
+    CAiViewer v(t, (char *)t + Z_OFS(0x204, 0x1f8));
 
     v.m_flag = false;
     CTargetList &targets = t->m_targets;
@@ -1346,7 +1346,7 @@ extern "C" void func_003A8030(CTurret *t, float dT)
 
         if (held) {
             bool fire;
-            float cone = ((AI_PARAMS *)((char *)t + 0x204))->GetAimConeCos();
+            float cone = ((AI_PARAMS *)((char *)t + Z_OFS(0x204, 0x1f8)))->GetAimConeCos();
 
             if (Dot(t->m_398, t->m_38c) < cone) {
                 t->m_trigger.Restart();
@@ -1421,7 +1421,7 @@ extern "C" void func_003A7A40(CTurret *t)
     int *slot = 0;
     CNode *node = 0;
     float range = t->m_aiParams.visual_range * t->m_aiParams.visual_range;
-    CAiViewer v(t, (char *)t + 0x204);
+    CAiViewer v(t, (char *)t + Z_OFS(0x204, 0x1f8));
 
     v.m_flag = false;
     CTargetList &targets = t->m_targets;

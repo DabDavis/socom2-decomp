@@ -316,6 +316,12 @@ class BitmapReticule : public C2D {
 public:
     BitmapReticule();
     virtual ~BitmapReticule();
+#if Z_PORT   /* the reticle's own Off and On (slots 4 and 5, hud_bitmapreticule.cpp's: they turn its three
+               groups off and on); without them declared clang bound CHUD's m_bitmapReticule.Off()/On() to
+               C2D's, which leave the groups as they were (tools/vtblcheck.py DEVIRT in the port) */
+    virtual void Off();
+    virtual void On();
+#endif
     void Init(zdb::CWorld *world, C2DFont *font);
     void UnInit();
     void OnPauseTest();
@@ -355,6 +361,11 @@ public:
 #if Z_PORT   /* the class's own Tick (its vtable's slot 12): CHUD::Tick calls it through the table (jalr); without it
                declared clang devirtualises the member's call to C2D's empty inline one */
     virtual void Tick(float dT);
+    /* and its own Off and On (slots 4 and 5, hud_spectatorinfo.cpp's: On shows it only while the local
+       player spectates): CHUD's calls went to C2D's, which showed it whenever the HUD came on
+       (tools/vtblcheck.py DEVIRT in the port) */
+    virtual void Off();
+    virtual void On();
 #endif
     /* every string emptied, and cleared and wiped (hud_spectatorinfo.cpp: 0x242B20, 0x242AB0) */
     void Empty();

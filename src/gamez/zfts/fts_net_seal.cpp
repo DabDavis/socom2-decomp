@@ -169,7 +169,9 @@ public:
 /* a node (zdb::CNode: only the direction the network packet takes its heading from) */
 class CSealNode {
 public:
-    unsigned char _0[0x20];
+    /* (Z_PORT: the host's CNode puts its vtable pointer first, the matrix at 0x10 -- read at 0x20 the
+     * packet took the up row for the heading: tools/vtblcheck.py VIEW) */
+    unsigned char _0[Z_OFS(0x20, 0x30)];
     CPnt3D m_20;   // 0x20
 };
 

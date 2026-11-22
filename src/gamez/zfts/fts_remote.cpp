@@ -81,7 +81,7 @@ enum DAMAGE_LOCATION {
 
 /* a node: only its name (znode.h's CNode, m_name at 0x90) */
 struct CNodeName {
-    unsigned char _0[0x90];
+    unsigned char _0[Z_OFS(0x90, 0x9c)];   /* (Z_PORT: CNode's m_name at 0x9c on the host: tools/vtblcheck.py VIEW) */
     char *m_name;   // 0x90
 };
 
@@ -1229,7 +1229,7 @@ int ActionAnimPacketHandler(int, int, int, void *data)
     CNodeAction *action = CNodeAction::GetActionById(p->action);
 
     if (action && body) {
-        func_00545530((char *)body + 0x58c, body, action->m_38);
+        func_00545530((char *)body + Z_SEALBODY_OFS(0x58c), body, action->m_38);
         action->m_network_log = 1;
     }
     return 4;

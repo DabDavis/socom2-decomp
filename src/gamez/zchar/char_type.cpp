@@ -859,7 +859,7 @@ zdb::CNode *CCharacterType::CreateInstance(const char *name)
 
     if (!node || !m_model)
         return 0;
-    ((unsigned char *)m_model)[0xc0] = 1;
+    ((unsigned char *)m_model)[Z_OFS(0xc0, 0xcc)] = 1;   /* (Z_PORT: CModel's m_bForceExport at 0xcc on the host) */
     node->SetName(name);
     return node;
 }

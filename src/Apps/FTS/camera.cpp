@@ -159,7 +159,7 @@ bool CAppCamera::ClipChord(CPnt3D *from, CPnt3D *to, CPnt3D *hit)
 
     zdb::SetCameraCollideFlagRequired(false);
 
-    CZSealBody *carried = m_bc ? *(CZSealBody **)((char *)m_bc + 0xeac) : 0;
+    CZSealBody *carried = m_bc ? *(CZSealBody **)((char *)m_bc + Z_SEALBODY_OFS(0xeac)) : 0;
     bool carriedWas;
 
     if (carried)
@@ -265,7 +265,7 @@ void CAppCamera::ClipCameraChord(float dT, CPnt3D *p0, CPnt3D *p1, CPnt3D *pout)
     bool carriedWas;
 
     if (m_bc)
-        carried = *(CZSealBody **)((char *)m_bc + 0xeac);
+        carried = *(CZSealBody **)((char *)m_bc + Z_SEALBODY_OFS(0xeac));
     if (carried)
         carriedWas = GetNode__7CEntityFv(carried)->SetActive(false);
     camera_tether_intersects_something = false;
