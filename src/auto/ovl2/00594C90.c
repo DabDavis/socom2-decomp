@@ -7,7 +7,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define SC_MEMBER(base, type, offset) (*(type)((base) + (offset)))
 #define M2C_ERROR(x) 0
 #define NULL 0
+/* Z_PORT: func_002C60C0 returns fts_controller.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+_Bool func_002C60C0(M2C_UNK, s32);                    /* extern */
+#else
 s32 func_002C60C0(M2C_UNK, s32);                    /* extern */
+#endif
 extern M2C_UNK m_pads__6CInput;
 
 s32 func_00594C90(char *arg0) {

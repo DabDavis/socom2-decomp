@@ -8,8 +8,20 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define SC_MEMBER(base, type, offset) (*(type)((base) + (offset)))
 #define M2C_ERROR(x) 0
 #define NULL 0
+/* Z_PORT: sase_coder.c calls this as float(float x4) and func_0024F468 (sase_pitchmerge.c) is float(float x4): the EE
+ * passes the four in $f12-$f15 untouched and returns $f0, which m2c's void call without arguments matches; on the host the
+ * arguments are on the stack and the float comes back in x87 ST0 -- the draft passed none (the callee read this frame's
+ * words) and, declaring no float, left ST0 unpopped (tools/draftret.py's x87leak, lane drafts). The PS2 build keeps it */
+#if Z_PORT
+f32 func_0024F468(f32, f32, f32, f32);
+
+f32 func_00250CC0(f32 a, f32 b, f32 c, f32 d) {
+    return func_0024F468(a, b, c, d);
+}
+#else
 M2C_UNK func_0024F468();                            /* extern */
 
 void func_00250CC0(void) {
     func_0024F468();
 }
+#endif

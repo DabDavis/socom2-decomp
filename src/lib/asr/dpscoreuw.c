@@ -106,7 +106,13 @@ typedef struct DPSCOREUW {
     void (*sendresult)(struct DPSCOREUW *e, void *arg, void *arg2);     /* +124 */
 } DPSCOREUW;
 
+/* Z_PORT: _tosControl returns tos.c's unsigned char -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char _tosControl(void *b, unsigned char cmd, void *arg, int arg2);
+#else
 int _tosControl(void *b, unsigned char cmd, void *arg, int arg2);
+#endif
 void qQueueReset(void *q);
 
 int DynProgScoreUserWords(DPSCOREUW *e, short *frame);

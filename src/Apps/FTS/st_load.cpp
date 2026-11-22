@@ -193,13 +193,25 @@ public:
 
 extern "C" {
 bool func_002C31A0();   /* we play on the game's first side (zNetMediusStates.cpp's) */
+/* Z_PORT: func_002C4020 returns fts_net_persona.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C4020();
+#else
 int func_002C4020();
+#endif
 void func_002A7560(CZNetGame *game, bool on);
 void func_002AF360(const char *name);
 void func_002C2C20(int arg);
 void func_0030E6E0(void *net, int arg);
 void func_0030E7F0(void *net);
+/* Z_PORT: func_002C2FA0 returns a bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C2FA0();
+#else
 int func_002C2FA0();
+#endif
 void func_0030E5A0(void *net, bool arg);
 void ClearRemoteGuyList__11CZSealStateFv();   /* CZSealState::ClearRemoteGuyList */
 void func_002BB1D0();

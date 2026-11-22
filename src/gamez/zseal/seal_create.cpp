@@ -534,7 +534,13 @@ extern "C" {
 bool func_002C2FD0(CZSealBody *seal);
 void func_00543D50(CZSealBody *seal);
 void func_00552780(CZSealBody *seal, unsigned char priority, float target, float rate);
+/* Z_PORT: func_005C4890 returns its draft's s8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+signed char func_005C4890(CZKit *kit);
+#else
 int func_005C4890(CZKit *kit);
+#endif
 void func_005C48A0(CZKit *kit, int value);
 }
 

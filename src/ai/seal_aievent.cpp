@@ -15,7 +15,13 @@
 /* a table's float (OVL2 0x5750D0, the SEALs' seal_ai.cpp) and the object at 0x67C a state tests
  * (OVL2 0x60A850, unwritten; seal_tasks.cpp's spelling) */
 extern "C" float func_005750D0(unsigned char i);
+/* Z_PORT: func_0060A850 returns ai_target.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+extern "C" bool func_0060A850(void *target);
+#else
 extern "C" int func_0060A850(void *target);
+#endif
 
 /* the walks' and the look's tests, each a value the target materialises (inline; the names ours):
  * an event the AI did not take, the AI neither asleep nor dozing (bits 8 and 9 at 0x264), its own

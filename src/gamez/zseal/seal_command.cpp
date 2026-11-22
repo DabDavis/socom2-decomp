@@ -15,7 +15,13 @@ extern "C" {
  * 0x2B4B40, 0x2B46F0: fts_action.cpp's -- the second's bool taken as an int, as the target's caller
  * reads it with no andi) */
 CNodeAction *func_002B4B40(const CPnt3D *pos, float *dist, float height);
+/* Z_PORT: func_002B46F0 returns fts_action.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002B46F0(CNodeAction *action);
+#else
 int func_002B46F0(CNodeAction *action);
+#endif
 }
 
 /* whether a living SEAL may send another to an action near itself: its team's bit 18 set, the other

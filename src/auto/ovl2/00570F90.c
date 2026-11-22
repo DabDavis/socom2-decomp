@@ -7,7 +7,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 M2C_UNK func_00539B70(s32 arg0, s32 arg1, s32 arg2);
+/* Z_PORT: func_005609F0 returns seal_ai.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+_Bool func_005609F0(s32 arg0, s32 arg1);
+#else
 s32 func_005609F0(s32 arg0, s32 arg1);
+#endif
 extern M2C_UNK data_00650020;
 
 /* Warning: Gap in callee-saved word stack region.

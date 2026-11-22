@@ -626,7 +626,13 @@ CAiSBreach::~CAiSBreach()
 
 extern "C" {
 /* (declared again below: the online game's byte, the squad sound) */
+/* Z_PORT: func_005750A0 returns its draft's u8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char func_005750A0(void);
+#else
 int func_005750A0(void);
+#endif
 bool func_005EAF20(CSealUnit *unit, int sound, bool b, float chance);
 }
 CZSealBody *ftsGetPlayer();
@@ -1922,7 +1928,13 @@ CZSealBody *CSealUnit::FindRescuedNear(CZSealBody *seal)
 
 
 /* the online game's byte (seal_command.cpp's 0x5750A0, the SEALs') */
+/* Z_PORT: func_005750A0 returns its draft's u8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+extern "C" unsigned char func_005750A0(void);
+#else
 extern "C" int func_005750A0(void);
+#endif
 
 /* the SEAL's reticule hits as far as an order reads them (zseal.h's CZSealBody m_last_reticule
  * 0x3C0 and m_last_reticule_action 0x3E0: a point, then the node at +0x1C -- a view) */
@@ -2457,7 +2469,13 @@ int CSealUnit::GetAwareCounter() const
 
 extern "C" {
 /* the online game's byte (seal_command.cpp's 0x5750A0, the SEALs': reads data 0x45A0C1) */
+/* Z_PORT: func_005750A0 returns its draft's u8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char func_005750A0(void);
+#else
 int func_005750A0(void);
+#endif
 }
 
 /* the hand signal an order makes, given by the ordering SEAL unless quiet or online: follow for the
@@ -3051,7 +3069,13 @@ struct CUnitNetGame {
 extern "C" {
 /* whether the game is online (OVL2 0x5750A0, seal_ai.cpp's: theNetwork's second byte) and the voice
  * chat put in a mode (OVL1 0x2C2C20, fts_net_persona.cpp's) */
+/* Z_PORT: func_005750A0 returns its draft's u8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char func_005750A0(void);
+#else
 int func_005750A0(void);
+#endif
 int func_002C2C20(int mode);
 }
 

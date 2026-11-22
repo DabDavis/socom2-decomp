@@ -413,7 +413,13 @@ int SkbTickDisplay(CSoftKeyboard *skb, float dT);
 extern "C" {
 /* the display unit's: the next event's key (0x3978C0); whether the display is busy (0x396EC0); the
  * scaled-in hook (0x398BB0). This unit's key handler (0x38DFE0) */
+/* Z_PORT: func_003978C0 returns its draft's s8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+signed char func_003978C0();
+#else
 int func_003978C0();
+#endif
 void func_00398BB0();
 
 }

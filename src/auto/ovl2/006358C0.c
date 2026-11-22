@@ -9,8 +9,20 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 M2C_UNK func_0062F818(M2C_UNK, char *);             /* extern */
+/* Z_PORT: func_00635898 returns rt_msg_client.c's unsigned char -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char func_00635898();                                /* extern */
+#else
 s32 func_00635898();                                /* extern */
+#endif
+/* Z_PORT: rt_msg_client_store_msg_in_send_buf returns an unsigned char -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char rt_msg_client_store_msg_in_send_buf(s32, M2C_UNK, M2C_UNK, char *, M2C_UNK, M2C_UNK); /* extern */
+#else
 s32 rt_msg_client_store_msg_in_send_buf(s32, M2C_UNK, M2C_UNK, char *, M2C_UNK, M2C_UNK); /* extern */
+#endif
 extern u8 data_00655614;
 
 s32 func_006358C0(s32 arg0) {
@@ -21,7 +33,12 @@ s32 func_006358C0(s32 arg0) {
     temp_s0 = data_00655614;
     var_v0 = 5;
     if (temp_s0 == 1) {
+        /* Z_PORT: pComm passed -- m2c wrote the call without it (a0 still holds this function's arg0 on the EE; lane drafts) */
+#if Z_PORT
+        if (func_00635898(arg0) != temp_s0) {
+#else
         if (func_00635898() != temp_s0) {
+#endif
             return 2;
         }
         func_0062F818(0, sp);

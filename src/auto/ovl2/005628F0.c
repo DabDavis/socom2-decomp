@@ -9,8 +9,22 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 #pragma mpwc_relax on
 M2C_UNK AbortPathPlan__2aiFP7CAiPath();          /* extern */
+/* Z_PORT: CAiPath::Clear returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool Clear__7CAiPathFv();                         /* extern */
+#else
 s32 Clear__7CAiPathFv();                         /* extern */
+#endif
+/* Z_PORT: CAiPath::SetPathType returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool SetPathType__7CAiPathFQ27CAiPath9PATH_TYPE(); /* extern */
+#else
 s32 SetPathType__7CAiPathFQ27CAiPath9PATH_TYPE(); /* extern */
+#endif
 
 s32 func_005628F0(char *arg0) {
     AbortPathPlan__2aiFP7CAiPath(arg0 + 0x46C);

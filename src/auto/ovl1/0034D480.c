@@ -8,7 +8,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 #pragma mpwc_relax on
+/* Z_PORT: CSubtitleList::Find returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool Find__13CSubtitleListFPCcPiPi(); /* extern */
+#else
 s32 Find__13CSubtitleListFPCcPiPi(); /* extern */
+#endif
 
 s32 func_0034D480(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Z_PORT: the first Find's key and outputs passed -- m2c wrote the call without them (a1-a3 still holds it from this function's own entry on the EE); on the

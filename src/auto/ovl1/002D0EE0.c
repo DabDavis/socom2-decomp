@@ -7,7 +7,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define SC_MEMBER(base, type, offset) (*(type)((base) + (offset)))
 #define M2C_ERROR(x) 0
 #define NULL 0
+/* Z_PORT: CGraph::Read returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool Read__6CGraphFR7CFileIOPFP6CGraphP6CGNodebRUiPv_vPFP6CGraphP6CGEdgebRUiPv_vPv(s32, s32, s32, s32, s32); /* extern */
+#else
 s32 Read__6CGraphFR7CFileIOPFP6CGraphP6CGNodebRUiPv_vPFP6CGraphP6CGEdgebRUiPv_vPv(s32, s32, s32, s32, s32); /* extern */
+#endif
 s32 __ct__6CGraphFPCc(s32, M2C_UNK);                /* extern */
 M2C_UNK __dt__6CGraphFv(s32, M2C_UNK);              /* extern */
 s32 __nw__FUi(M2C_UNK);                             /* extern */

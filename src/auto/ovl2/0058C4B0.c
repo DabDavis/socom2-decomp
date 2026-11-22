@@ -9,7 +9,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK BindAnimSet__10CZSealBodyFP7AnimSet8AnimType10SEAL_STATEb(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 GetName__7AnimSetFv(s32);                       /* extern */
+/* Z_PORT: func_005788C0 returns vector<AnimSet *>::iterator's operator!=, a bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+_Bool func_005788C0(M2C_UNK *, M2C_UNK *);            /* extern */
+#else
 s32 func_005788C0(M2C_UNK *, M2C_UNK *);            /* extern */
+#endif
 M2C_UNK func_005788E0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_00578900(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 func_00578920(s32);                             /* extern */

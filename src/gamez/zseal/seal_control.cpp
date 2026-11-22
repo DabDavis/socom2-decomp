@@ -2310,7 +2310,13 @@ extern "C" {
 /* whether a door's action needs its charge (OVL2 0x58...: the kit's), the mission's action flag (OVL1 data
  * 0x4365DC), the fire-team order's test (0x57F530, 0x57F3E0, seal_body.cpp's), the buddy's lift (0x546C00),
  * the entity's use (0x546210), the carried body's drop (0x545EE0) and the corpse's take (0x57DCC0) */
+/* Z_PORT: func_002B46F0 returns fts_action.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002B46F0(CNodeAction *action);
+#else
 int func_002B46F0(CNodeAction *action);
+#endif
 bool func_0057F530(CZSealBody *seal);
 void func_0057F3E0(CZSealBody *seal);
 void func_00546C00(CZSealBody *seal, CZSealBody *other);

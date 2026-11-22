@@ -1449,7 +1449,13 @@ CNode *GetVisualNode(CNode *node)
  * hit -- at half size, and only where the person takes it (0x5ACA10). The decal is sized between
  * its range at random and faces the shot, or the surface for the weapons that throw (SOCOM 1's,
  * with SOCOM II's blood) */
+/* Z_PORT: func_005ACA10 returns seal_env.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+extern "C" bool func_005ACA10(CNode *node);
+#else
 extern "C" int func_005ACA10(CNode *node);
+#endif
 
 /* one of the decals at random, or the given one when there are none */
 static inline CZDecalDef *RandomDecal(std::vector<CZDecalDef> &v, CZDecalDef *def)

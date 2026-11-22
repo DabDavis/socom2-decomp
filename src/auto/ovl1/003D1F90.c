@@ -12,7 +12,13 @@ M2C_UNK PreTick__16CZProjectileListFf(s32, f32);
 M2C_UNK PreTick__16CZProjectileListFf(s32);         /* extern */
 #endif
 M2C_UNK UpdateLocalBomb__11CZBombStateFv();         /* extern */
+/* Z_PORT: func_002A72A0 returns fts_mission.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+_Bool func_002A72A0(s32);                             /* extern */
+#else
 s32 func_002A72A0(s32);                             /* extern */
+#endif
 extern char theMission[];
 #define data_00437CE8 (*(s32 *)((char *)&theMission + 0x1808))   /* theMission+0x1808 */
 extern u8 data_004B52B0;

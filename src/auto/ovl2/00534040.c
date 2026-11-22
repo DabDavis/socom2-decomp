@@ -8,9 +8,23 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 f32 fabsf(f32);                                     /* extern */
+/* Z_PORT: zrdr_findreal returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool zrdr_findreal__FPC5_zrdrPCcPfi(s32, M2C_UNK *, char *, M2C_UNK); /* extern */
+#else
 s32 zrdr_findreal__FPC5_zrdrPCcPfi(s32, M2C_UNK *, char *, M2C_UNK); /* extern */
+#endif
 s32 zrdr_findtag__FPC5_zrdrPCc(s32, M2C_UNK *);     /* extern */
+/* Z_PORT: zrdr_finduint returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool zrdr_finduint__FPC5_zrdrPCcPUii(s32, M2C_UNK *, char *, M2C_UNK); /* extern */
+#else
 s32 zrdr_finduint__FPC5_zrdrPCcPUii(s32, M2C_UNK *, char *, M2C_UNK); /* extern */
+#endif
 extern M2C_UNK data_0065B0F8;
 extern M2C_UNK data_0065B108;
 extern M2C_UNK data_0065B110;

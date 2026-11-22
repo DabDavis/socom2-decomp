@@ -129,8 +129,20 @@ extern unsigned char data_004364F8;   /* (OVL1 bss: a game type, 1 sending only 
 extern CNetGameState *data_00437CE8;
 #endif
 /* (OVL1, unowned: two tests of a SEAL against the game, both builds' net code) */
+/* Z_PORT: func_002C31D0 returns a bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C31D0(const CZSealBody *seal);
+#else
 int func_002C31D0(const CZSealBody *seal);
+#endif
+/* Z_PORT: func_002C30B0 returns fts_net_persona.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C30B0(const CZSealBody *seal);
+#else
 int func_002C30B0(const CZSealBody *seal);
+#endif
 }
 
 extern "C" void func_00545A30(CSealStats *s, SEAL_STATS_PACKET *p)

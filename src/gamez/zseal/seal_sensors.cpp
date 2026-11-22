@@ -516,7 +516,13 @@ void CSealCtrlAi::OnSetTargetVisible(CTarget &target, bool visible, zdb::DiInter
 }
 
 /* the online test (seal_command.cpp's 0x5750A0) */
+/* Z_PORT: func_005750A0 returns its draft's u8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+extern "C" unsigned char func_005750A0(void);
+#else
 extern "C" int func_005750A0(void);
+#endif
 
 /* an anchor brought back onto the compass: unlocked, then enabled with its arrow (inline; the name
  * ours) */
@@ -1080,7 +1086,13 @@ public:
 
 extern CMission theMission;
 
+/* Z_PORT: func_005750A0 returns its draft's u8 -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+unsigned char func_005750A0(void);
+#else
 int func_005750A0(void);
+#endif
 CZSealBody *ftsGetPlayer();
 
 /* the scripted groups, ticked once a frame (ai_group.cpp's; OVL2 0x60E590) */

@@ -216,7 +216,13 @@ void func_005EAF20(CSealUnit *unit, int msg, int flags, float rate);
 void func_005EAEB0(CSealUnit *unit);
 bool func_0058DFA0(unsigned char member);
 /* the mission's */
+/* Z_PORT: func_002B46F0 returns fts_action.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002B46F0(CNodeAction *action);
+#else
 int func_002B46F0(CNodeAction *action);
+#endif
 void *func_002B4760(void *data);
 void *func_002B4820(void *data);
 /* the network game's: whether a SEAL is alive, on each side; the vote and the persona's flag */
@@ -226,7 +232,13 @@ bool func_002C30B0(const CZSealBody *seal);
 bool func_002C3980(CZNetPersona *persona);
 void func_002C39D0(CZNetPersona *persona, bool remove);
 void func_002B9B60(int from, bool remove);
+/* Z_PORT: func_002C2FA0 returns a bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C2FA0();
+#else
 int func_002C2FA0();
+#endif
 int func_002C2C20(int channel);
 const char *func_002C3B60(CZSealBody *seal, int i);
 /* the voice chat's */

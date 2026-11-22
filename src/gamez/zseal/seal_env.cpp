@@ -5596,7 +5596,13 @@ void CZSealBody::AttemptBombDefuse()
 extern "C" {
 #define data_00437CE8 (*(CNetGameState **)((char *)&::theMission + 0x1808))   /* theMission+0x1808 */
 /* (OVL1, unowned: a test of a SEAL against the game, both builds' net code; seal.cpp's too) */
+/* Z_PORT: func_002C31D0 returns a bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C31D0(const CZSealBody *seal);
+#else
 int func_002C31D0(const CZSealBody *seal);
+#endif
 }
 
 /* the MP bomb picked up: the bomb told it is carried -- in game mode 1 only by a SEAL the test
@@ -5877,7 +5883,13 @@ void func_00545C90(CSealStats *s, const CZSealBody *seal);
 void func_00545C10(CSealStats *s, const CZSealBody *seal);
 void func_005451A0(CSealStats *s, int n);
 void func_005451C0(CSealStats *s, int n);
+/* Z_PORT: func_002C30B0 returns fts_net_persona.cpp's bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+bool func_002C30B0(const CZSealBody *seal);
+#else
 int func_002C30B0(const CZSealBody *seal);
+#endif
 bool func_00564CF0(CSealCtrlAi *ai, float t);
 extern AnimSet *data_0044D400;
 }

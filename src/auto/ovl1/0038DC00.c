@@ -9,8 +9,22 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK HandlePad__13CSoftKeyboardFP4CPadP9CGameMenu(s32, s32, s32); /* extern */
 M2C_UNK SkbHandleKey__FiP4CPadP9CGameMenu(s32, s32, s32); /* extern */
+/* Z_PORT: SkbPadKeyEvent returns a SKBKEY, a byte enum on both (the host's -fshort-enums: AL alone; the whole value goes on to SkbHandleKey's int) -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+u8 SkbPadKeyEvent__FP4CPad(s32);                   /* extern */
+#else
 s32 SkbPadKeyEvent__FP4CPad(s32);                   /* extern */
+#endif
+/* Z_PORT: SkbScaling returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool SkbScaling__Fv();                               /* extern */
+#else
 s32 SkbScaling__Fv();                               /* extern */
+#endif
 extern s32 data_0049ECD0;
 
 s32 func_0038DC00(s32 arg0, s32 arg1) {

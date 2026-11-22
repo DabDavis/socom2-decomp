@@ -8,7 +8,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 #pragma mpwc_relax on
+/* Z_PORT: CAiPath::PopPoint returns a bool -- on the host in AL alone (EAX's upper bytes whatever the callee left), so the draft's s32 tested
+ * garbage (tools/draftret.py, lane drafts; as IsCurrentBlend, decomp 8df442d6d). The EE's callee returns the
+ * whole register: the PS2 build keeps the draft's s32 */
+#if Z_PORT
+_Bool PopPoint__7CAiPathFP9CAiMapLoc(s32, s32 *);     /* extern */
+#else
 s32 PopPoint__7CAiPathFP9CAiMapLoc(s32, s32 *);     /* extern */
+#endif
 M2C_UNK func_0056C080(char *, s32, s32 *);          /* extern */
 
 void func_0056C010(char *arg0) {

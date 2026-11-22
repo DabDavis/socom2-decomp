@@ -8,7 +8,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 s32 ftsGetPlayer__Fv();                             /* extern */
+/* Z_PORT: func_002C31D0 returns a bool -- on the host in AL alone, so read as int it carried the callee's stale upper bytes
+ * (tools/draftret.py -all, lane drafts; the EE returns the whole register: the PS2 build keeps the int) */
+#if Z_PORT
+_Bool func_002C31D0(s32);                             /* extern */
+#else
 s32 func_002C31D0(s32);                             /* extern */
+#endif
 M2C_UNK func_00544D60(s32, M2C_UNK);                /* extern */
 extern char theNetwork[];
 /* Z_PORT: through the host object; the PS2 build keeps the placeholders apart, as MW shares one %hi between accesses to one symbol */
