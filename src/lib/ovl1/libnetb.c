@@ -426,12 +426,27 @@ int func_00247920(void *cd, u_int *net_buf, LIBNETB *s, unsigned short val, sceB
     return err ? err : -501;
 }
 
+#if Z_PORT
+/* The port: the target's four-argument function is a pass-through of MIPS registers -- its callers
+ * (rt_comm_platform2.c) pass six, sceBInetControl(cd, net_buf, socket, code, ptr, len), and the
+ * libnetb socket's libnet id (+8) replaces the third; the fifth and sixth (t0, t1) reach libnet's
+ * sceInetControl(cd, buf, s, code, ptr, len) untouched. Under the host's cdecl the last two are
+ * stack slots the four-argument call does not forward, so the port spells all six out. */
+extern int libnet_sceInetControl(void *cd, u_int *buf, int s, int code, void *ptr, int len) __asm__("sceInetControl");
+int sceBInetControl(void *cd, u_int *net_buf, struct binet_ctl *p, int code, void *ptr, int len)
+{
+    if (p == 0)
+        return -512;
+    return libnet_sceInetControl(cd, net_buf, p->arg, code, ptr, len);
+}
+#else
 int sceBInetControl(int s, int cmd, struct binet_ctl *p, int len)
 {
     if (p == 0)
         return -512;
     return sceInetControl(s, cmd, p->arg, len);
 }
+#endif
 
 int sceBInetGetAvailBytesToRead(LIBNETB *s, int *avail)
 {

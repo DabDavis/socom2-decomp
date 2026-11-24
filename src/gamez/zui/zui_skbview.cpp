@@ -447,6 +447,14 @@ extern "C" zdb::CNode *func_003978D0(const CSaferStr &name)
     return node;
 }
 
+/* the text cursor put at a place (0x395120; zui_skbkeys.cpp's SkbCursorTo and its siblings call it):
+ * its bitmap's node moved, z 0. Written for the port (lane net): its draft read the node at MW's
+ * CBmpWithNode offset (s_bmp1 + 0xA0, on the host 0x90) -- the LAN player name's keyboard faulted */
+extern "C" void func_00395120(float x, float y)
+{
+    s_bmp1.m_node->SetPosition(x, y, 0.0f);
+}
+
 /* the text: the edited buffer, or the one the keyboard opened with (0x3998A0 and 0x399D20 ask) */
 const char *SkbGetText(bool edited)
 {

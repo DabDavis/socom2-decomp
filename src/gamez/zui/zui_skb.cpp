@@ -601,6 +601,37 @@ void SkbHandleKey(int key, CPad *pad, CGameMenu *menu)
     }
 }
 
+/* the pad's key event this frame (0x394F60, zui_skbview.cpp's: a byte enum, 1-4 the cursor moves, 5
+ * the cursor's key, 6 and 7 the edit keys). Its caller takes the whole return register on (the
+ * target tests its low byte and hands v0 itself to SkbHandleKey), so the PS2 build declares it int;
+ * on the host the byte comes back in AL alone, so the port declares the enum */
+#if Z_PORT
+enum SKBKEY { SKBKEY_NONE, SKBKEY_1, SKBKEY_2, SKBKEY_3, SKBKEY_4, SKBKEY_5, SKBKEY_6, SKBKEY_7 };
+SKBKEY SkbPadKeyEvent(CPad *pad);
+#else
+int SkbPadKeyEvent(CPad *pad);
+#endif
+
+/* the showing keyboard's turn at the pad (0x38DC00; CGameMenu::HandlePad calls it, the name
+ * ours): none showing, the pad not taken; while it scales, taken and nothing done; else a key event
+ * handled, or with none the pad handed to the keyboard. Written for the port (lane net): its draft
+ * read the showing keyboard at its image address (0x49ECD0), which on the host is not
+ * g_pActiveSkb -- the LAN player name's keyboard never saw the pad */
+extern "C" int func_0038DC00(CPad *pad, CGameMenu *menu)
+{
+    if (!g_pActiveSkb)
+        return 0;
+    if (SkbScaling())
+        return 1;
+    int key = SkbPadKeyEvent(pad);
+
+    if ((unsigned char)key)
+        SkbHandleKey(key, pad, menu);
+    else
+        g_pActiveSkb->HandlePad(pad, menu);
+    return 1;
+}
+
 /* the showing keyboard ticked: the display's key events handled (when the menu takes input), the
  * USB toggles' bitmaps shown while a keyboard is plugged in, its scaling stepped -- grown, its first
  * element set shown; shrunk away, its node and the display's hidden, none showing (0x38D8F0; the
