@@ -10,6 +10,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK rt_time_get_time_stamp();                   /* extern */
 
+/* Z_PORT: a forwarder: the EE jumps on with the caller's time pointer still in a0 -- m2c wrote the call without them, which on the host passes none (lane net) */
+#if Z_PORT
+s32 rt_time_start(s32 arg0) {
+    return rt_time_get_time_stamp(arg0);
+}
+#else
 void rt_time_start(void) {
     rt_time_get_time_stamp();
 }
+#endif

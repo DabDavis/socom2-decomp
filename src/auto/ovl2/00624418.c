@@ -10,6 +10,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 s32 func_0063C8A0();                                /* extern */
 
+/* Z_PORT: the three arguments passed on -- m2c wrote the call without them (still in a0-a2 on the EE; lane net) */
+#if Z_PORT
+s32 func_00624418(s32 arg0, s32 arg1, s32 arg2) {
+    return (func_0063C8A0(arg0, arg1, arg2) == 0) ? 0 : 0x1E;
+}
+#else
 s32 func_00624418(void) {
     return (func_0063C8A0() == 0) ? 0 : 0x1E;
 }
+#endif

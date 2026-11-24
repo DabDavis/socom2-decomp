@@ -103,6 +103,17 @@ typedef struct rt_comm_options {
 extern int sceBInetCreate(void *cd, void *buf, int *ps, sceBInetParam *param);
 extern int sceBInetOpen(void *cd, void *buf, int s, int ms);
 
+/* a socket handle refused (each call's first test): the handle is libnetb's LIBNETB pointer (sceBInetCreate's
+ * *ps), on the EE an address in RAM below 0x02000000, so `s < 0` catches only a sentinel. The port's heaps
+ * can lie above 0x80000000 (the DME's sub-heap, a large host allocation, at 0xF6xxxxxx: every send was refused
+ * as an invalid parameter -- lane net), so Z_PORT refuses a negative handle only in the range of small error
+ * codes and sentinels */
+#if Z_PORT
+#define RT_SOCKET_BAD(s) ((s) < 0 && (s) > -0x10000)
+#else
+#define RT_SOCKET_BAD(s) ((s) < 0)
+#endif
+
 int rt_comm_platform2_startup(void)
 {
     int result;
@@ -244,7 +255,7 @@ int rt_comm_platform2_destroy(int s)
 {
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (sceBInetClose(gSifMClientData, gNetBuf, s, 500) != 0)
         return 1;
@@ -258,7 +269,7 @@ int rt_comm_platform2_send(int s, void *pData, unsigned short nLength, unsigned 
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (pData == 0)
         return 2;
@@ -280,7 +291,7 @@ int rt_comm_platform2_send_to(int s, char *szAddress, unsigned short nPort, void
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (szAddress == 0)
         return 2;
@@ -310,7 +321,7 @@ int func_0062E128(int s, unsigned char *pbSent, char *szAddress, unsigned short 
     *pbSent = 0;
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (szAddress == 0)
         return 2;
@@ -331,7 +342,7 @@ int rt_comm_platform2_receive(int s, void *pData, unsigned short nLength, unsign
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (pData == 0)
         return 2;
@@ -360,7 +371,7 @@ int rt_comm_platform2_receive_from(int s, char *szAddress, unsigned short *pnPor
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (szAddress == 0)
         return 2;
@@ -400,7 +411,7 @@ int func_0062E3D0(int s, unsigned char *pbReceived, char *szAddress, unsigned sh
     *pbReceived = 0;
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (szAddress == 0)
         return 2;
@@ -426,7 +437,7 @@ int rt_comm_platform2_get_avail_bytes_to_read(int s, unsigned short *pnBytes)
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (pnBytes == 0)
         return 2;
@@ -486,7 +497,7 @@ int rt_comm_platform2_get_remote_ip(int s, char *szAddress)
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (szAddress == 0)
         return 2;
@@ -512,7 +523,7 @@ int func_0062E760(int s, unsigned char *pbConnected)
 
     if (data_006555C8 != 1)
         return 5;
-    if (s < 0)
+    if (RT_SOCKET_BAD(s))
         return 2;
     if (pbConnected == 0)
         return 2;

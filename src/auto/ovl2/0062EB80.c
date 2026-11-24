@@ -10,6 +10,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK func_0062E580();                            /* extern */
 
+/* Z_PORT: a forwarder -- the EE jumps to func_0062E580 with the caller's 1 argument still in their registers; m2c wrote the
+ * call without them, which on the host passes none (lane net, as func_006358C0's lane drafts fix) */
+#if Z_PORT
+s32 func_0062EB80(s32 arg0) {
+    return func_0062E580(arg0);
+}
+#else
 void func_0062EB80(void) {
     func_0062E580();
 }
+#endif

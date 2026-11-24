@@ -10,6 +10,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK NetRegisterMallocFreeCallbacks();           /* extern */
 
+/* Z_PORT: a forwarder: the EE jumps on with the caller's two callbacks still in a0/a1 -- m2c wrote the call without them, which on the host passes none (lane net) */
+#if Z_PORT
+s32 func_006216B8(s32 arg0, s32 arg1) {
+    return NetRegisterMallocFreeCallbacks(arg0, arg1);
+}
+#else
 void func_006216B8(void) {
     NetRegisterMallocFreeCallbacks();
 }
+#endif

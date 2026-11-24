@@ -10,6 +10,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK rt_time_get_msecs();                        /* extern */
 
+/* Z_PORT: a forwarder -- the EE jumps to rt_time_get_msecs with the caller's 1 argument still in their registers; m2c wrote the
+ * call without them, which on the host passes none (lane net, as func_006358C0's lane drafts fix) */
+#if Z_PORT
+s32 rt_time_get_local(s32 arg0) {
+    return rt_time_get_msecs(arg0);
+}
+#else
 void rt_time_get_local(void) {
     rt_time_get_msecs();
 }
+#endif

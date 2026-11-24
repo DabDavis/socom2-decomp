@@ -10,7 +10,15 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK func_00611E60();                            /* extern */
 
+/* Z_PORT: the EE jumps on with both arguments still in a0/a1 -- m2c wrote the call without them, which on the host passes none (lane net) */
+#if Z_PORT
+s32 func_0062BEA0(s32 arg0, s32 *arg1) {
+    *arg1 = 0xFFFF;
+    return func_00611E60(arg0, arg1);
+}
+#else
 void func_0062BEA0(s32 arg0, s32 *arg1) {
     *arg1 = 0xFFFF;
     func_00611E60();
 }
+#endif

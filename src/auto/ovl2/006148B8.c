@@ -10,6 +10,13 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 s32 rt_memory_register_callbacks();                 /* extern */
 
+/* Z_PORT: the two callbacks passed on -- m2c wrote the call without them (still in a0/a1 on the EE; lane net) */
+#if Z_PORT
+s32 NetRegisterMallocFreeCallbacks(s32 arg0, s32 arg1) {
+    return (rt_memory_register_callbacks(arg0, arg1) == 0) ? 0 : 0x16;
+}
+#else
 s32 NetRegisterMallocFreeCallbacks(void) {
     return (rt_memory_register_callbacks() == 0) ? 0 : 0x16;
 }
+#endif

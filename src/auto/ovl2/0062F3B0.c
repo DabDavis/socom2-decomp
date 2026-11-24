@@ -13,7 +13,12 @@ char *GetKeyMaster();                               /* extern */
 void KM_SetLocalClientID(s32 arg0, s32 arg1) {
     char *temp_v0;
 
+    /* Z_PORT: the key master's id passed -- m2c wrote the call without it (a0 on the EE; lane net) */
+#if Z_PORT
+    temp_v0 = GetKeyMaster(arg0);
+#else
     temp_v0 = GetKeyMaster();
+#endif
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s32 *, 0x14) = arg1;
     }

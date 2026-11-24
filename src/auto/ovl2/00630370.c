@@ -17,7 +17,12 @@ void KM_DeleteKeys(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
 
+    /* Z_PORT: the key master's id passed -- m2c wrote the call without it (a0 on the EE; lane net) */
+#if Z_PORT
+    temp_v0 = GetKeyMaster(arg0);
+#else
     temp_v0 = GetKeyMaster();
+#endif
     temp_v0_2 = GetKeyChain(temp_v0, arg1);
     if (temp_v0_2 != 0) {
         RemoveKeyChain(temp_v0, temp_v0_2);

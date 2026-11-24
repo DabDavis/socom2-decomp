@@ -10,6 +10,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK rt_comm_platform2_get_host_by_name();       /* extern */
 
+/* Z_PORT: a forwarder -- the EE jumps to rt_comm_platform2_get_host_by_name with the caller's 2 arguments still in their registers; m2c wrote the
+ * call without them, which on the host passes none (lane net, as func_006358C0's lane drafts fix) */
+#if Z_PORT
+s32 rt_comm_platform_get_host_by_name(s32 arg0, s32 arg1) {
+    return rt_comm_platform2_get_host_by_name(arg0, arg1);
+}
+#else
 void rt_comm_platform_get_host_by_name(void) {
     rt_comm_platform2_get_host_by_name();
 }
+#endif

@@ -586,6 +586,17 @@ void HookupLib(zdb::CAssetLib *lib)
     buf.Hookup(0);
 }
 
+/* the current menu's fader node's opacity set, when there is one (0x36A210; the soft keyboard
+ * sets 0.5 as it opens and 0 once it has shrunk away, the menu's tick fades it). Written for the
+ * port (lane net): its draft wrote MW's m_Opacity offset, 0x9C, which on the host is the node's
+ * name -- the keyboard's close left the fader nameless and the next pop-up's FindChild faulted */
+extern zdb::CNode *data_0049EA98;
+extern "C" void func_0036A210(float f)
+{
+    if (data_0049EA98)
+        data_0049EA98->m_Opacity = f;
+}
+
 /* a texture by name, batched for relocation if it is loaded, or 0 (SOCOM 1's) */
 zdb::CTexHandle *PrepTexture(const char *name, zdb::CTextureRelocMgr *mgr)
 {

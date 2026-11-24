@@ -10,6 +10,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK rt_comm_platform2_destroy();                /* extern */
 
+/* Z_PORT: a forwarder -- the EE jumps to rt_comm_platform2_destroy with the caller's 1 argument still in their registers; m2c wrote the
+ * call without them, which on the host passes none (lane net, as func_006358C0's lane drafts fix) */
+#if Z_PORT
+s32 rt_comm_platform_destroy(s32 arg0) {
+    return rt_comm_platform2_destroy(arg0);
+}
+#else
 void rt_comm_platform_destroy(void) {
     rt_comm_platform2_destroy();
 }
+#endif
