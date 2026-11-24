@@ -3661,6 +3661,7 @@ int CUIMapCtrl::GetZAnimCmdType(const char *name)
 }
 
 /* an .rdr built in memory (zrdr.h's CRdrEditor: only the three node adders the list items call) */
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor {
 public:
     CRdrEditor();
@@ -3671,7 +3672,11 @@ public:
     bool addrealnode(float f);
     bool addstringnode(const char *s);
 
+#if Z_PORT
+    unsigned char _0[88];
+#else
     unsigned char _0[0x4c];   // zrdr.h's: an rdr file (the value first) and the open lists' stack
+#endif
 };
 
 /* strtod (MSL's; include/stdlib.h has no declaration of it) */

@@ -11,6 +11,20 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 s32 func_0060FF00();                                /* extern */
 M2C_UNK func_00610010(s32, s32);                    /* extern */
 
+/* Z_PORT: the second call's result returned -- the EE's v0 survives the store and its caller
+ * (streammedia.c's func_00643900) tests it; m2c wrote the function void, which on the host returns
+ * whatever the store left (the LAN host's media session failed with 42: lane net) */
+#if Z_PORT
+s32 func_0062BDF0(s32 *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 r;
+
+    temp_v0 = func_0060FF00();
+    r = func_00610010(temp_v0, arg1);
+    *arg0 = temp_v0;
+    return r;
+}
+#else
 void func_0062BDF0(s32 *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -18,3 +32,4 @@ void func_0062BDF0(s32 *arg0, s32 arg1) {
     func_00610010(temp_v0, arg1);
     *arg0 = temp_v0;
 }
+#endif

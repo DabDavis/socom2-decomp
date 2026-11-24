@@ -1539,6 +1539,7 @@ public:
 };
 
 /* zrdr.h's editor: only what the chat builds its history with (0x4C bytes) */
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor {
 public:
     CRdrEditor();
@@ -1551,7 +1552,11 @@ public:
     bool addPNT3D(const char *tag, const PNT3D &p);
     bool addSTRING(const char *tag, const char *s);
 
+#if Z_PORT
+    unsigned char _0[88];
+#else
     unsigned char _0[0x4c];
+#endif
 };
 
 /* a chat line received: dropped when it is for a team we are not on, for the lobby's flag we do

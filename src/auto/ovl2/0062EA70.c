@@ -10,6 +10,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define NULL 0
 M2C_UNK rt_comm_platform2_shutdown();               /* extern */
 
+/* Z_PORT: the callee's result returned -- the EE's v0 passes through the jump and rt_comm.c tests it;
+ * m2c wrote the function void, which the host only kept by the accident of an untouched EAX (lane net) */
+#if Z_PORT
+s32 rt_comm_platform_shutdown(void) {
+    return rt_comm_platform2_shutdown();
+}
+#else
 void rt_comm_platform_shutdown(void) {
     rt_comm_platform2_shutdown();
 }
+#endif

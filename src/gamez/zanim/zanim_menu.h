@@ -926,6 +926,7 @@ bool GetPlayAutoMessages();          /* 0x5E7FC0 */
 
 /* a reader value built node by node (zrdr.h's CRdrEditor, 80 bytes on the handlers' stacks: a
  * _zrdr first, which the UI variables take; its constructor 0x333AE0 and destructor 0x333A20) */
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor : public _zrdr {
 public:
     CRdrEditor();
@@ -936,7 +937,11 @@ public:
     void addrdrnode(_zrdr *node);           /* 0x333540 */
     void push(const char *name);            /* 0x3339B0 */
 
+#if Z_PORT
+    unsigned char _8[88 - 8];
+#else
     unsigned char _8[80 - 8];
+#endif
 };
 
 /* a side's equipment saved for a mission (zNetMediusUniverse.cpp's AcctLoadout, 14 bytes: the

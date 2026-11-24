@@ -396,6 +396,7 @@ struct _zrdr {
 };
 
 /* the reader editor (zrdr_edit.cpp's: the calls made here) */
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor : public _zrdr {
 public:
     CRdrEditor();
@@ -404,7 +405,11 @@ public:
     bool pop();
     bool addstringnode(const char *s);
 
+#if Z_PORT
+    unsigned char _8[88 - 0x8];
+#else
     unsigned char _8[0x4c - 0x8];
+#endif
 };
 
 /* a UI variable (zui.h's: its value set from an editor's tree) */

@@ -9,6 +9,14 @@ typedef float f32; typedef double f64; typedef int M2C_UNK; typedef int M2C_UNK3
 #define M2C_ERROR(x) 0
 #define NULL 0
 M2C_UNK func_0062E128(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+/* Z_PORT: the callee's result returned -- the EE's v0 passes through the jump and rt_comm.c tests it;
+ * m2c wrote the function void, which the host only kept by the accident of an untouched EAX (lane net) */
+#if Z_PORT
+s32 func_0062EAF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return func_0062E128(arg0, arg1, arg2, arg3 & 0xFFFF);
+}
+#else
 void func_0062EAF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0062E128(arg0, arg1, arg2, arg3 & 0xFFFF);
 }
+#endif

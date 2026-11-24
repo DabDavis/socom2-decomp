@@ -64,6 +64,7 @@ struct PNT3D {
     float z;   // 0x8
 };
 
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor : public _zrdr {
 public:
     CRdrEditor();
@@ -75,7 +76,11 @@ public:
     bool addPNT3D(const char *tag, const PNT3D &p);
     bool addSTRING(const char *tag, const char *s);
 
+#if Z_PORT
+    unsigned char _8[88 - 0x8];
+#else
     unsigned char _8[0x4c - 0x8];
+#endif
 };
 
 class CUIVariable {

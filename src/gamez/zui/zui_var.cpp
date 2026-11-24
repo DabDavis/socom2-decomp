@@ -72,6 +72,7 @@ public:
     char *m_name;                 // 0x0
     unsigned int m_value : 16;    // 0x4
 };
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor {
 public:
     CRdrEditor();
@@ -80,7 +81,11 @@ public:
     bool pop();
     bool addrdrnode(_zrdr *rdr);
 
+#if Z_PORT
+    unsigned char _0[88];
+#else
     unsigned char _0[0x4C];
+#endif
 };
 
 /* the collection in progress: a full table met while collecting gives up (ours) */

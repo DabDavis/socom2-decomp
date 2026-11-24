@@ -1201,6 +1201,7 @@ void EnableExternalWhispers(bool on)
 
 /* the rdr editor (zrdr.h's CRdrEditor : CRdrFile : _zrdr, 0x4C bytes: an rdr built in memory -- only
  * what the stats call) */
+/* Z_PORT: the host's CRdrEditor is 84 bytes (zrdr.h's: CRdrFile 52, its MSL stack's deque 32), not MW's 0x4c -- a view the MW size had the editor's constructor write past it on the caller's stack (lane net: the create-game play list's UI variable, CUIListBox's command 10) */
 class CRdrEditor : public _zrdr {
 public:
     CRdrEditor();   /* 0x333AE0 */
@@ -1211,7 +1212,11 @@ public:
     bool addint(const char *tag, int i);   /* 0x3334F0 */
     bool addSTRING(const char *tag, const char *s);   /* 0x3333F0 */
 
+#if Z_PORT
+    unsigned char _8[88 - 0x8];
+#else
     unsigned char _8[0x4c - 0x8];
+#endif
 };
 
 extern "C" int sprintf(char *buf, const char *fmt, ...);
@@ -4079,6 +4084,12 @@ float CZNetGame::UnInitialize()
     m_14 = 0;
     m_40 = 0;
     m_4c = 0;
+#if Z_PORT
+    /* the port: clang traps a value-returning function that falls off its end (ud2), and an x87 float
+     * return the caller pops must be pushed -- the LAN host's failed connect tore the net game down
+     * here (lane net) */
+    return 0.0f;
+#endif
 }
 
 /* the rounds played so far, and their valve (OVL1 0x2A7510) */
