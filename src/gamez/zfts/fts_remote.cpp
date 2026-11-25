@@ -1533,7 +1533,11 @@ struct ChatRdr {
 };
 
 /* the chat's history: a UI variable holding an array of strings */
+#if Z_PORT
+class CUIVariable : public ZPortUIVarMixinPad, public ChatRdr {   /* the host's base order (zport.h) */
+#else
 class CUIVariable : public ChatRdr {
+#endif
 public:
     void Set(struct _zrdr *value);
 };

@@ -5,6 +5,9 @@
  * reverse of their image order (-inline deferred). */
 
 #include "zseal.h"
+#if Z_PORT
+#include <zport.h>   /* ZPortUIVarMixinPad */
+#endif
 #include "../zkit/zkit.h"
 #include "../zanim/zanim.h"
 #include "../../ai/ai.h"
@@ -1326,6 +1329,9 @@ void CZSealBody::ActionSelectionMask(int id)
 /* a UI variable's value (SOCOM 1's _zrdr through CUIVarManager::Find: a type byte, a string for type
  * 3) and the variables (OVL1 bss 0x437E80) */
 struct CUIVarValue {
+#if Z_PORT
+    ZPortUIVarMixinPad m_zport_head;   /* the host's base order (zport.h): the mixin's vtable pointer and m_uivar first, the value 8 bytes in */
+#endif
     unsigned char m_type;   // 0x0
     unsigned char _1[3];
     char *m_string;   // 0x4

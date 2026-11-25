@@ -89,6 +89,9 @@ public:
     /* its text when it holds one (fts_net_blather.cpp's GetString) */
     const char *GetString() const { return m_type == 3 ? m_str : 0; }
 
+#if Z_PORT
+    ZPortUIVarMixinPad m_zport_head;   /* the host's base order (zport.h): the mixin's vtable pointer and m_uivar first, the value 8 bytes in */
+#endif
     unsigned char m_type;   // 0x0
     const char *m_str;   // 0x4
 };

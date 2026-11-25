@@ -4,6 +4,9 @@
  * (0x2C2800, "BlatherObject": the player's SOP messages and taunts), the four remote callbacks and
  * their registration. Complete: 6 functions, all byte-exact. Defined in reverse of their image
  * order (-inline deferred). */
+#if Z_PORT
+#include <zport.h>   /* ZPortUIVarMixinPad */
+#endif
 
 extern "C" {
 void *memset(void *p, int c, unsigned int n);
@@ -39,6 +42,9 @@ public:
     bool IsString() const { return m_type == 3; }
     const char *GetString() const { return m_type == 3 ? m_str : 0; }
 
+#if Z_PORT
+    ZPortUIVarMixinPad m_zport_head;   /* the host's base order (zport.h): the mixin's vtable pointer and m_uivar first, the value 8 bytes in */
+#endif
     unsigned char m_type;   // 0x0
     const char *m_str;   // 0x4
 };
