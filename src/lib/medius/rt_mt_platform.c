@@ -15,6 +15,10 @@
  * and combine leaves the narrowing as two insns sched2 can pull apart; read as `int`, the extension
  * is a move and the narrowing one truncdisi2 insn (`dsll32; dsra32` fused), which no schedule splits. */
 
+#if Z_PORT
+#include <zport.h>   /* the port: z_ee_seed_word */
+#endif
+
 typedef struct RT_TIME { unsigned int secs; unsigned int usecs; } RT_TIME;
 
 extern int rt_time_platform_get_time_stamp(RT_TIME *t);
@@ -39,5 +43,17 @@ void setNewSeed_platform(unsigned long seed)
     aSeed[8] = t;
     t = RT_EE_COUNT(3);
     aSeed[9] = t;
+#if Z_PORT
+    /* aSeed[10..63] are never written: on the EE whatever the stack held, entropy; on the host the leftovers of
+     * host calls (the host's clock among them), so two runs of one LAN record seeded the connect's session id and
+     * keys differently (lane net2: the joiner's key datagram at field 7369). The platform's word, the rest zero */
+    {
+        unsigned int i;
+
+        aSeed[10] = z_ee_seed_word();
+        for (i = 11; i < 64; i++)
+            aSeed[i] = 0;
+    }
+#endif
     seedMTUsingArray(aSeed, 64);
 }

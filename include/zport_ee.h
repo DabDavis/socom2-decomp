@@ -47,6 +47,11 @@ unsigned int z_ee_cop0_count(void);
  * the platform lets time pass and the other threads run here (lane net2) */
 void z_ee_spin_wait(void);
 
+/* a word for the RT random numbers' seed array where the EE leaves stack garbage (rt_mt_platform.c's
+ * setNewSeed_platform: 54 of its 64 words never written). The platform's: deterministic, and different
+ * for each instance of a virtual LAN, as two consoles' stacks are (lane net2) */
+unsigned int z_ee_seed_word(void);
+
 /* a register of the EE's read and written without the platform's trap (two signals and two mprotects
  * an access): the device's refresh and its write work called directly. For the hot paths only --
  * zsys_fifo.cpp's kick, ~2,000 a mission frame at eight accesses each (M3's 4.5 frames/s) */
