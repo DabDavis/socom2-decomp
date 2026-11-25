@@ -190,7 +190,15 @@ public:
     virtual void Slot18();
     virtual void Slot1C();
     /* a control's value, -1 to 1, on its axis (IncrementalUpdateRemoteSeal's three; the name ours) */
+#if Z_PORT   /* the slot is CEntityCtrl::SetThrottle(unsigned axis, float value) (zentity.h): MW passes the float in
+              * f12 and the axis in a0 whatever their order, the host's stack does not -- the remote SEAL's control
+              * stored at the value's bits read as an index (lane net2: the joiner faulted in SetThrottle on the
+              * host's moving SEAL's first control field) */
+    virtual void SetThrottle(unsigned int axis, float value);
+    void SetControl(float value, int axis) { SetThrottle(axis, value); }
+#else
     virtual void SetControl(float value, int axis);
+#endif
     virtual void Slot24();
     virtual void Slot28();
     virtual void Slot2C();
@@ -556,7 +564,13 @@ struct NetCtrlFlags {
 };
 
 extern "C" {
+#if Z_PORT   /* seal_env.cpp's definition is (seal, unsigned char which, float value): MW passes the float in f12 and
+              * the index in a1 whatever their order, the host's stack does not (lane net2, SetControl's twin) */
+void func_005A5790(CZSealBody *body, unsigned char which, float value);
+#define func_005A5790(body, value, which) func_005A5790((body), (which), (value))
+#else
 void func_005A5790(CZSealBody *body, float value, int which);
+#endif
 void func_00547AA0(CZSealBody *body, unsigned short value, int arg);
 void func_00547A90(CZSealBody *body, unsigned char value);
 void func_00544D60(CZSealBody *body, int arg);
