@@ -41,6 +41,12 @@ extern "C" {
  * Medius clock, rt_audio.c and rt_time_platform.c, divides it into milliseconds) */
 unsigned int z_ee_cop0_count(void);
 
+/* one turn of a busy-wait on memory another EE thread writes (game_main.cpp's wait for the network's tick
+ * thread to stop: `while (!flag) ;`). On the EE the waiter is preempted -- an interrupt wakes the
+ * higher-priority thread that writes the flag; the host's EE threads take turns only where one yields, so
+ * the platform lets time pass and the other threads run here (lane net2) */
+void z_ee_spin_wait(void);
+
 /* a register of the EE's read and written without the platform's trap (two signals and two mprotects
  * an access): the device's refresh and its write work called directly. For the hot paths only --
  * zsys_fifo.cpp's kick, ~2,000 a mission frame at eight accesses each (M3's 4.5 frames/s) */

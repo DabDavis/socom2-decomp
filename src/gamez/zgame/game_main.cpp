@@ -19,6 +19,9 @@
  * referenced by CGame's constructor). */
 
 #include "zgame.h"
+#if Z_PORT
+#include <zport.h>   /* the port: z_ee_spin_wait */
+#endif
 
 extern "C" {
 void *memset(void *p, int c, unsigned int n);
@@ -163,7 +166,11 @@ int CGame::Tick(float dT)
                 if (data_003DF1F0) {
                     data_003DF1F0 = false;
                     while (!data_003DF1F0)
+#if Z_PORT
+                        z_ee_spin_wait();   /* the tick thread's turn: it sets the flag as it stops */
+#else
                         ;
+#endif
                     data_003DF1F0 = false;
                 }
                 data_0044D690 = 0;
