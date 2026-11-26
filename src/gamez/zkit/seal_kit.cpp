@@ -452,6 +452,13 @@ CZKit::CZKit()
     m_requested_item = false;
     m_bit13 = false;
     m_tracercount = 0;
+#if Z_PORT
+    /* Z_PORT: the game never sets m_shot here; HandleFireWeapon's loop does, but the throw's fire (the grenade, an AI's
+     * shot outside the loop) reads it first -- on the PS2 and the host alike, what the heap left at 0x880. On the host
+     * that leftover follows the process's layout (two LAN attempts parted unless their directories' names were of
+     * one length; the net2 stacks changed single-player records through it), so the port starts it at 0 */
+    m_shot = 0;
+#endif
     m_cur_zoom = 0;
     m_restore_zoom = m_cur_zoom;
     m_selected_item = 0;
