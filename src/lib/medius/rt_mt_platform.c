@@ -32,6 +32,18 @@ void setNewSeed_platform(unsigned long seed)
     unsigned int aSeed[64];
     long t;
 
+#if Z_PORT
+    /* lane net3: the whole array zeroed first -- the time string is "hh:mm:ss" and its NUL, 9 of the 12 bytes it is
+     * given (aSeed[3..5]), so aSeed[5]'s last three bytes were the host stack's too, and with them the session's
+     * random words: the LAN host's 122-byte datagram at field 7499 (its 64 random bytes) differed between two
+     * attempts of one record (~/.cache/socom-net/ref-quiet, .b) */
+    {
+        unsigned int i;
+
+        for (i = 0; i < 64; i++)
+            aSeed[i] = 0;
+    }
+#endif
     aSeed[0] = seed;
     rt_time_platform_get_time_stamp((RT_TIME *)&aSeed[1]);
     rt_time_platform_get_time_string((char *)&aSeed[3]);
@@ -46,13 +58,10 @@ void setNewSeed_platform(unsigned long seed)
 #if Z_PORT
     /* aSeed[10..63] are never written: on the EE whatever the stack held, entropy; on the host the leftovers of
      * host calls (the host's clock among them), so two runs of one LAN record seeded the connect's session id and
-     * keys differently (lane net2: the joiner's key datagram at field 7369). The platform's word, the rest zero */
+     * keys differently (lane net2: the joiner's key datagram at field 7369). The platform's word, the rest zero
+     * (above) */
     {
-        unsigned int i;
-
         aSeed[10] = z_ee_seed_word();
-        for (i = 11; i < 64; i++)
-            aSeed[i] = 0;
     }
 #endif
     seedMTUsingArray(aSeed, 64);
