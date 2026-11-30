@@ -292,6 +292,9 @@ public:
     void Tick();
     void Clear();
     void Release(int handle);
+    bool IsVisible(int handle, float *depth);
+    void SetPos(int handle, const CPnt3D *pos);
+    void SetPos(int handle, const CPnt3D *pos, float size);
     int Add(const CPnt3D *pos, float size);
 
     unsigned char m_0;   // 0x0
@@ -2184,6 +2187,46 @@ int CFlareSystem::Add(const CPnt3D *pos, float size)
     }
     m_0 = 1;
     return handle;
+}
+
+/* SOCOM II's (the names ours; hud_lensflare.cpp's ReInit and PreDITick): a flare moved and resized,
+ * moved, and asked whether its last test showed it (its projected depth handed back) -- each only
+ * for a handle in range, the flare read through the pointer vector's out-of-line at */
+void CFlareSystem::SetPos(int handle, const CPnt3D *pos, float size)
+{
+    if (handle >= 0 && handle < m_flares.size()) {
+        CFlare *f = m_flares.at(handle);
+
+        f->m_pos.x = pos->x;
+        f->m_pos.y = pos->y;
+        f->m_pos.z = pos->z;
+        f->m_size = size;
+    }
+}
+
+void CFlareSystem::SetPos(int handle, const CPnt3D *pos)
+{
+    if (handle >= 0 && handle < m_flares.size()) {
+        CFlare *f = m_flares.at(handle);
+
+        f->m_pos.x = pos->x;
+        f->m_pos.y = pos->y;
+        f->m_pos.z = pos->z;
+    }
+}
+
+bool CFlareSystem::IsVisible(int handle, float *depth)
+{
+    bool visible = false;
+
+    if (handle >= 0 && handle < m_flares.size()) {
+        CFlare *f = m_flares.at(handle);
+
+        visible = f->m_visible;
+        if (depth)
+            *depth = f->m_depth;
+    }
+    return visible;
 }
 
 /* SOCOM II's: a flare let go of -- its active bit cleared, when the handle is one */

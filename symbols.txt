@@ -5951,9 +5951,9 @@
 0x003364A0 0x8 clear__Q23std44vector<P6CFlare,Q23std19allocator<P6CFlare>>Fv  # OVL1; the rdr lane: the flare system's pointer vector's clear, FreeVector's in CFlareSystem::Clear (zrndr_pipe.cpp's inline copy)
 0x003364B0 0x14 __ct__Q23std44vector<P6CFlare,Q23std19allocator<P6CFlare>>Fv  # OVL1; the rdr lane: the flare system's pointer vector's constructor, FreeVector's temporary in CFlareSystem::Clear (zrndr_pipe.cpp's inline copy)
 0x003364D0 0x4C Release__12CFlareSystemFi  # OVL1; the rdr lane: SOCOM II's, the name ours and the class the HUD lane's (hud_lensflare.cpp's CFlareSystem at 0x488F10: CLensFlareManager::Reset releases each flare's handle through it -- a handle in range has bit 0 of its flare's first byte cleared, the pointer vector at 4 read through the pod's out-of-line at)
-0x00336520 0x60 func_00336520  # OVL1
-0x00336580 0x58 func_00336580  # OVL1
-0x003365E0 0x6C func_003365E0  # OVL1
+0x00336520 0x60 IsVisible__12CFlareSystemFiPf  # OVL1; lane netkill2: ours -- hud_lensflare.cpp's PreDITick asks whether a flare showed at the last tick (bit 2 of its first byte) and takes its projected depth (0x10); the handle read through the pointer vector's at with its index (m2c's draft dropped at's second argument: the port's vector::at fault on FOXHUNT)
+0x00336580 0x58 SetPos__12CFlareSystemFiPC6CPnt3D  # OVL1; lane netkill2: ours -- PreDITick moves a tracking flare to its node's origin
+0x003365E0 0x6C SetPos__12CFlareSystemFiPC6CPnt3Df  # OVL1; lane netkill2: ours -- CLensFlareManager::ReInit moves and resizes a flare it already holds
 0x00336650 0x1B4 Add__12CFlareSystemFPC6CPnt3Df  # OVL1; the world lane round 8: ours -- the flare system's add (CLensFlareManager::ReInit calls it with a position and a size, keeps the handle it returns): the first inactive flare reused, else a new one pushed
 0x00336810 0x16C TestFlare__5CPipeFPC6CPnt3DP6CPnt4Df  # OVL1; the world lane round 8: ours -- CPipe's (a0 thePipe, the camera at 0x628): a point pulled toward the camera, projected, compared with the depth buffer under it; the flare system's tick calls it
 0x00336980 0x88 PushOpacity__5CPipeFf  # OVL1; the rdr lane: SOCOM II's, the name ours (the opacity stack at 0x668 -- SOCOM 1's m_opacity_stack at 0x648, its size and index after it -- grown by _realloc a slot at a time, the new top the product with the one under it; 0x336A10 pushes a node's 0x9C opacity through it when under 0.992)

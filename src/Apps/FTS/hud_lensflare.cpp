@@ -19,16 +19,17 @@
 #include "../../gamez/zrdr/zrdr.h"
 #include "hud_lensflare.h"
 
-/* the flare system (OVL1 bss 0x488F10; no rows yet): a flare made at a point with a size (its
- * handle back), moved, moved and sized, asked whether it shows, and released */
+/* the flare system (OVL1 bss 0x488F10; zrndr_pipe.cpp's): a flare made at a point with a size (its
+ * handle back), moved, moved and sized, asked whether it shows (its projected depth handed back),
+ * and released */
 struct CFlareSystem {
     int Add(const CPnt3D *pos, float size);
     void Release(int handle);
+    bool IsVisible(int handle, float *depth);
+    void SetPos(int handle, const CPnt3D *pos);
+    void SetPos(int handle, const CPnt3D *pos, float size);
 };
 extern CFlareSystem data_00488F10;
-extern "C" void func_00336580(CFlareSystem *system, int handle, CPnt3D *pos);
-extern "C" void func_003365E0(CFlareSystem *system, int handle, CPnt3D *pos, float size);
-extern "C" bool func_00336520(CFlareSystem *system, int handle, void *query);
 
 extern "C" int sprintf(char *dst, const char *fmt, ...);
 
@@ -616,7 +617,7 @@ void CLensFlareManager::ReInit()
             if (flare->m_handle < 0)
                 flare->m_handle = data_00488F10.Add(&flare->m_pos, flare->m_size);
             else
-                func_003365E0(&data_00488F10, flare->m_handle, &flare->m_pos, flare->m_size);
+                data_00488F10.SetPos(flare->m_handle, &flare->m_pos, flare->m_size);
         }
     }
 }
@@ -646,14 +647,14 @@ void CLensFlareManager::PreDITick(float dT)
             CLensFlareEntry *flare = *i;
 
             if (flare->m_on && flare->m_handle >= 0) {
-                if (func_00336520(&data_00488F10, flare->m_handle, &flare->m_90))
+                if (data_00488F10.IsVisible(flare->m_handle, &flare->m_90))
                     flare->m_visible = true;
                 else
                     flare->m_visible = false;
                 if (flare->m_tracking && flare->m_node) {
                     flare->m_pos = CPnt3D::zero;
                     flare->m_node->TransformToWorld(flare->m_pos);
-                    func_00336580(&data_00488F10, flare->m_handle, &flare->m_pos);
+                    data_00488F10.SetPos(flare->m_handle, &flare->m_pos);
                 }
             }
         }
