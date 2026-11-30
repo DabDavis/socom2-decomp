@@ -2692,6 +2692,68 @@ bool UIReadyToLoad(C2DAnimCmdHdr *hdr, float *dT)
     return true;
 }
 
+/* the game signal (fts_remote.cpp's SendGameSignalMessage, OVL1 0x2B97F0: to, signal, side, c, arg and
+ * a bool it never reads). This unit's call passes FIVE arguments -- the target sets a0..t0 and leaves
+ * t1, the bool, as the register holds it (no C++ spelling found that does: an unwritten local takes a
+ * saved register and `move t1,s2`; a cast to a five-parameter type calls through jalr) -- so the PS2
+ * build calls it through its map name with five parameters, as m2c's draft did. On the host that call
+ * left the sixth to the stack (lane netsend); the port calls the function as declared, the bool false.
+ * The callee never reads it: what goes on the wire is the same either way. */
+enum NET_SIDE { NET_SIDE_0 = 0, NET_SIDE_TERRORISTS = 1, NET_SIDE_SEALS = 2, NET_SIDE_SPECTATOR = 3,
+    NET_SIDE_NONE = 4 };
+#if Z_PORT
+void SendGameSignalMessage(int to, unsigned char a, NET_SIDE b, unsigned char c, int arg, bool);
+#else
+extern "C" void SendGameSignalMessage__FiUc8NET_SIDEUcib(int to, unsigned char a, NET_SIDE b,
+    unsigned char c, int arg);
+#endif
+
+/* the persona state's pending slots (fts_remote.cpp's PendingSlot: a client's slot taken ahead of
+ * its persona; held 1 while it waits) */
+struct MenuPendingSlot {
+    unsigned char slot : 3;
+    unsigned char side : 3;
+    unsigned char held : 2;
+};
+
+extern "C" {
+extern MenuPendingSlot data_00441580[24];
+void func_002C2C20(int channel);   /* (fts_net_persona.cpp's: the local persona's radio channel) */
+void func_002C2D50(signed char value);   /* (the local persona's byte 0x43) */
+void func_0030E5A0(CZNetVoice *voice, bool off);   /* (zNetVoice.cpp's) */
+}
+
+/* back to the menus (SOCOM II's; the name its command's): the radio's channel 9, the voice's two
+ * defaults cleared, our states MENUS/NOTREADY; the session master sets the game's too and sends
+ * signal 13 to every client whose slot is still held (its sixth argument never passed: above).
+ * Was m2c's draft until lane netsend. */
+bool UISetMenuState(C2DAnimCmdHdr *hdr, float *dT)
+{
+    CZNetGame *game = theMission.m_pNetGame;
+
+    func_002C2C20(9);
+    func_002C2D50(-1);
+    func_0030E5A0(data_0045B718, true);
+    data_0045B718->m_noagc = 0;
+    data_0045B718->m_nonoise = 0;
+    game->MyMajorGameState(CZNetGame::MP_MAJOR_MENUS);
+    game->MyMinorGameState(CZNetGame::MP_MINOR_NOTREADY);
+    if (theNetwork.m_bSessionMaster) {
+        game->MPMajorGameState(CZNetGame::MP_MAJOR_MENUS);
+        CZGameState::UpdateLocalGame(theMission.m_pNetGame);
+        for (int i = 0; i < 24; i++) {
+            if (data_00441580[i].held == 1)
+#if Z_PORT
+                SendGameSignalMessage(i, 13, NET_SIDE_0, 0, 0, false);
+#else
+                SendGameSignalMessage__FiUc8NET_SIDEUcib(i, 13, NET_SIDE_0, 0, 0);
+#endif
+        }
+    }
+    CZPersonaState::UpdateLocalPersona();
+    return true;
+}
+
 bool UIFlushMenuHistory(C2DAnimCmdHdr *hdr, float *dT)
 {
     GetMenuStack()->FlushHistory(false);
@@ -5247,7 +5309,6 @@ bool UIDeletePatch(C2DAnimCmdHdr *hdr, float *dT);
 bool UIDNASAuthenticate(C2DAnimCmdHdr *hdr, float *dT);
 bool UIGetServerList(C2DAnimCmdHdr *hdr, float *dT);
 bool UIGetTextInput(C2DAnimCmdHdr *hdr, float *dT);   /* 0x2808D0 (its draft's) */
-bool UISetMenuState(C2DAnimCmdHdr *hdr, float *dT);   /* 0x27C9F0 (its draft's) */
 extern "C" bool func_00281BC0(C2DAnimCmdHdr *hdr, float *dT);   /* (its draft's) */
 UICommand UICommandTable[] = {
     {1, "SetMission", UISetMission, 0},
