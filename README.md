@@ -1,15 +1,21 @@
 # `decomp/` — matching decomp of SOCOM II (SCUS-97275 r0001)
 
-**4,503 functions byte-exact** (2026-10-25, 11.16 % of the map's bytes): **1,352 hand-written** --
-zlib 1.1.4 in MAIN (the calibration), the boot loader's overlay decode, the engine's zMath, ZAnim
-(the command handlers, CZAnimMain/Set/Anim), zdb (CNode, CWorld and its save/load, the asset
-manager, intersections), CCamera, the input classes, the sound system (989snd.c and zsnd), the
-game states and app camera, the mission and network game, the entities and the compass, the HUD
-and the C2D 2D-graphics family -- and **3,151 generated**, m2c's drafts that are byte-exact as
-they stand (`src/auto/`, counted apart; see "The generated tier"). Every open function is
-diagnosed in its source. Canary: `./test_scdecomp.py`.
+**13,185 of 13,358 functions byte-exact** (2026-12-02, whole-tree `./sccheck.py`: 3,730,624 of
+3,927,008 bytes in the map, **95.00 %**): **12,301 hand-written** and **884 generated** (m2c's drafts
+that are byte-exact as they stand, `src/auto/`, counted apart; see "The generated tier"). The
+hand-written tree covers MAIN (crt0, the boot loader and its overlay decode, MSL and the Metrowerks
+runtime, zlib 1.1.4 -- the calibration), both overlays' engine (zMath, ZAnim, zdb's nodes, world and
+assets, the renderer and its VU packets, textures, particles, the camera, input, sound, the 2D and UI
+families, the HUD), the game (the mission, the SEALs and their AI, weapons, kits and vehicles, the
+entities, the network game and the online front end) and the GCC-built libraries (Medius/DME/RT,
+the SDK, libc, libm, libgcc). Every open function is diagnosed in its source. Canary:
+`./test_scdecomp.py`.
 
-This is the start of a function-by-function, byte-exact decomp of the game, built the way
+The tree also builds for a **native port** (`-DZ_PORT=1`, see "Port preparation"): with `Z_PORT` 0
+every change expands to the PS2 build's tokens, and each one is proved by whole-tree sccheck plus
+`tools/objcmp.py`.
+
+This is a function-by-function, byte-exact decomp of the game, built the way
 `~/claude-eqoa/decomp` (github.com/DabDavis/eqoa-decomp) is: offline Python tooling, a
 hand-kept symbol map, every function verified against the shipped bytes **and** every call
 and data reference resolved to the address the shipped code uses.
