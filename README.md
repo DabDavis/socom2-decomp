@@ -17490,3 +17490,7 @@ What is open across lanes, and what comes next:
   **decompals/wibo**.
 - **zlib 1.1.4** (Gailly & Adler, zlib licence) is vendored unmodified in `src/zlib/`.
 - This tree carries **no game code or data**: the target is produced from your own disc.
+- **Licence**: this tree is MIT (`LICENSE`), except what carries its own terms: `src/zlib/` (the zlib
+  licence, as above), `src/lib/libc/dtoa.c` (David M. Gay's AT&T notice, kept in the file), and
+  `tools/m2c-r5900.patch`, a change to m2c, which is GPL-3.0 (`tools/m2c_setup.sh` copies m2c's own
+  LICENSE beside it; m2c itself is not in the tree).
